@@ -1,0 +1,81 @@
+<view class="page">
+
+  <!-- 顶部：连接状态 + 运行时长 -->
+  <view class="topbar">
+    <view class="left">
+      <view class="dot {{ok ? 'dot-ok' : 'dot-bad'}}"></view>
+      <text class="toptext">{{ok ? (mock ? '模拟数据' : '云端在线') : (tip || '未连接')}}</text>
+    </view>
+    <text class="uptime">运行 {{uptime}}</text>
+  </view>
+
+  <!-- 气体读数卡片 -->
+  <view class="card gas {{danger ? 'gas-danger' : 'gas-safe'}}">
+    <text class="label">可燃气体浓度</text>
+    <view class="gas-row">
+      <text class="gas-num">{{gasPpm}}</text>
+      <text class="gas-unit">ppm</text>
+    </view>
+    <view class="badge {{danger ? 'badge-danger' : 'badge-safe'}}">
+      {{danger ? '危险 · 已联动处置' : '安全'}}
+    </view>
+  </view>
+
+  <!-- 窗户开度 -->
+  <view class="card">
+    <view class="row-between">
+      <text class="label">窗户开度</text>
+      <text class="value">{{percent}}%</text>
+    </view>
+    <!-- 用内置 progress 组件：不需要在 style 里写模板变量，
+         也就不会被 IDE 的 CSS 校验器误报 -->
+    <view class="bar">
+      <progress percent="{{percent}}" stroke-width="10" border-radius="10"
+                activeColor="#22d3ee" backgroundColor="#0f172a" active-mode="forwards" />
+    </view>
+    <text class="hint">位置 {{windowPos}} / 2048 步</text>
+  </view>
+
+  <!-- 执行器状态 -->
+  <view class="grid">
+    <view class="chip {{fan ? 'chip-on' : ''}}">
+      <text class="chip-k">风扇</text>
+      <text class="chip-v">{{fan ? '运行' : '停止'}}</text>
+    </view>
+    <view class="chip {{valve ? 'chip-danger' : ''}}">
+      <text class="chip-k">燃气阀</text>
+      <text class="chip-v">{{valve ? '已切断' : '正常'}}</text>
+    </view>
+    <view class="chip {{alarm ? 'chip-danger' : ''}}">
+      <text class="chip-k">报警</text>
+      <text class="chip-v">{{alarm ? '响' : '静'}}</text>
+    </view>
+  </view>
+
+  <!-- 控制按钮（外面包一层 view 定宽度，避免和 button 内置样式打架） -->
+  <view class="btns">
+    <view class="btn-wrap">
+      <button class="btn" hover-class="btn-hover"
+              data-name="window" data-on="on" bindtap="onCmd">开窗</button>
+    </view>
+    <view class="btn-wrap">
+      <button class="btn" hover-class="btn-hover"
+              data-name="window" data-on="off" bindtap="onCmd">关窗</button>
+    </view>
+    <view class="btn-wrap">
+      <button class="btn" hover-class="btn-hover"
+              data-name="fan" data-on="{{fan ? 'off' : 'on'}}" bindtap="onCmd">
+        {{fan ? '关风扇' : '开风扇'}}
+      </button>
+    </view>
+    <view class="btn-wrap">
+      <button class="btn" hover-class="btn-hover"
+              data-name="alarm" data-on="{{alarm ? 'off' : 'on'}}" bindtap="onCmd">
+        {{alarm ? '解除报警' : '触发报警'}}
+      </button>
+    </view>
+  </view>
+
+  <view class="footer">数据每 {{refreshSec}} 秒刷新一次</view>
+
+</view>

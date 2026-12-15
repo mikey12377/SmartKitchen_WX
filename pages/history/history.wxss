@@ -1,0 +1,155 @@
+/* ---- 设备端日志卡片 ---- */
+.dev {
+  background: linear-gradient(160deg, #0f2f3a 0%, #1e293b 75%);
+  border: 2rpx solid #164e63;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 28rpx;
+}
+
+.dev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.dev-title {
+  font-size: 28rpx;
+  color: #22d3ee;
+  font-weight: 600;
+}
+
+.dev-tag {
+  font-size: 20rpx;
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.14);
+  border-radius: 999rpx;
+  padding: 4rpx 14rpx;
+}
+
+.dev-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10rpx 0;
+  border-bottom: 1rpx solid rgba(148, 163, 184, 0.12);
+}
+
+.dev-row:last-child {
+  border-bottom: none;
+}
+
+.dev-k {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.dev-v {
+  font-size: 26rpx;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.dev-empty {
+  font-size: 24rpx;
+  color: #64748b;
+  padding: 12rpx 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 8rpx 20rpx;
+}
+
+.k {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.clear {
+  font-size: 24rpx;
+  color: #f87171;
+}
+
+.item {
+  background: #1e293b;
+  border-radius: 18rpx;
+  padding: 22rpx 24rpx;
+  margin-bottom: 18rpx;
+  border-left: 6rpx solid #475569;
+}
+
+.item-on {
+  border-left-color: #ef4444;
+  background: #2a1a1e;
+}
+
+.row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.time {
+  font-size: 28rpx;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.tag {
+  font-size: 22rpx;
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 999rpx;
+  padding: 4rpx 16rpx;
+}
+
+.tag-on {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.row2 {
+  display: flex;
+  margin-top: 14rpx;
+}
+
+.m {
+  font-size: 22rpx;
+  color: #64748b;
+  margin-right: 28rpx;
+}
+
+.v {
+  color: #22d3ee;
+  font-weight: 600;
+}
+
+.empty {
+  padding-top: 180rpx;
+  text-align: center;
+}
+
+.empty-title {
+  display: block;
+  font-size: 30rpx;
+  color: #64748b;
+}
+
+.empty-sub {
+  display: block;
+  font-size: 24rpx;
+  color: #475569;
+  margin-top: 16rpx;
+}
+
+.note {
+  font-size: 22rpx;
+  color: #475569;
+  line-height: 1.6;
+  margin-top: 20rpx;
+  text-align: center;
+}

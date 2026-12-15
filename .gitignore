@@ -1,0 +1,13 @@
+# 依赖与构建产物
+node_modules/
+miniprogram_npm/
+
+# 个人开发配置（包含本机代理、调试设置等，不要提交）
+project.private.config.json
+.vscode/
+.idea/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log

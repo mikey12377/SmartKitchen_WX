@@ -1,0 +1,33 @@
+<view class="page">
+
+  <view class="head">
+    <view class="head-item">
+      <text class="k">当前(ppm)</text>
+      <text class="v v-cyan">{{latest}}</text>
+    </view>
+    <view class="head-item">
+      <text class="k">峰值(ppm)</text>
+      <text class="v">{{peak}}</text>
+    </view>
+    <view class="head-item">
+      <text class="k">采样点</text>
+      <text class="v">{{count}}</text>
+    </view>
+  </view>
+
+  <canvas type="2d" id="chart" class="chart"></canvas>
+
+  <view class="legend">
+    <view class="lg">
+      <view class="line line-cyan"></view>
+      <text class="lg-text">气体浓度 (ppm)</text>
+    </view>
+    <view class="lg">
+      <view class="line line-red"></view>
+      <text class="lg-text">报警阈值 {{alarmLine}} ppm</text>
+    </view>
+  </view>
+
+  <view class="tip">曲线只保留最近 {{maxPoints}} 个点（约 {{maxPoints}} 秒）</view>
+
+</view>

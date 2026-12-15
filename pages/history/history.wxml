@@ -1,0 +1,53 @@
+<view class="page">
+
+  <!-- 设备端日志（Flash，掉电保留） -->
+  <view class="dev">
+    <view class="dev-head">
+      <text class="dev-title">设备端日志</text>
+      <text class="dev-tag">掉电保留</text>
+    </view>
+
+    <block wx:if="{{dev && dev.count > 0}}">
+      <view class="dev-row">
+        <text class="dev-k">累计报警</text>
+        <text class="dev-v">{{dev.count}} 次</text>
+      </view>
+      <view class="dev-row">
+        <text class="dev-k">最近一次</text>
+        <text class="dev-v">{{dev.time}}</text>
+      </view>
+      <view class="dev-row">
+        <text class="dev-k">触发 / 峰值</text>
+        <text class="dev-v">{{dev.gas}} / {{dev.peak}} ppm</text>
+      </view>
+    </block>
+
+    <view class="dev-empty" wx:elif="{{devMock}}">模拟数据模式下读不到设备端日志，切到云端数据即可</view>
+    <view class="dev-empty" wx:elif="{{devErr}}">读取失败，请稍后重试</view>
+    <view class="dev-empty" wx:else>设备端还没有报警记录</view>
+  </view>
+
+  <!-- App 端记录 -->
+  <view class="head" wx:if="{{count > 0}}">
+    <text class="k">App 端记录 {{count}} 条</text>
+    <text class="clear" bindtap="clearAll">清空</text>
+  </view>
+
+  <view class="empty" wx:if="{{count === 0}}">
+    <text class="empty-title">App 端暂无记录</text>
+    <text class="empty-sub">小程序在前台时，报警会自动记在这里</text>
+  </view>
+
+  <view class="item {{item.ongoing ? 'item-on' : ''}}" wx:for="{{items}}" wx:key="t">
+    <view class="row1">
+      <text class="time">{{item.time}}</text>
+      <text class="tag {{item.ongoing ? 'tag-on' : ''}}">{{item.ongoing ? '进行中' : '已解除'}}</text>
+    </view>
+    <view class="row2">
+      <text class="m">触发 <text class="v">{{item.ppm}}</text> ppm</text>
+      <text class="m">峰值 <text class="v">{{item.peakPpm}}</text> ppm</text>
+      <text class="m">持续 <text class="v">{{item.dur}}</text></text>
+    </view>
+  </view>
+
+</view>

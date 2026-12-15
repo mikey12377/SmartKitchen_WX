@@ -1,0 +1,90 @@
+<view class="page">
+
+  <view class="section">
+    <text class="sec-title">演示模式</text>
+
+    <view class="row">
+      <text class="k">使用模拟数据</text>
+      <switch checked="{{cfg.useMock}}" data-key="useMock" bindchange="onSwitch" color="#22d3ee" />
+    </view>
+
+    <view class="row" wx:if="{{cfg.useMock}}">
+      <text class="k">模拟漏气（触发危险）</text>
+      <switch checked="{{leak}}" bindchange="onLeak" color="#ef4444" />
+    </view>
+
+    <view class="note" wx:if="{{cfg.useMock}}">
+      打开"模拟漏气"后回到「监控」页：气体读数会升到 900 以上，窗户自动打开、风扇启动、燃气阀切断、报警响起。关掉后会慢慢恢复到安全状态。
+    </view>
+
+    <view class="note" wx:else>
+      当前走真实通道。请确认下面参数已填写，并在小程序后台把 iam / iotda 域名加入 request 合法域名。
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="sec-title">华为云 IoTDA</text>
+
+    <view class="field">
+      <text class="k">区域 region</text>
+      <input class="v" value="{{cfg.region}}" data-key="region" bindinput="onInput"
+             placeholder="cn-south-4" placeholder-class="ph" />
+    </view>
+
+    <view class="field">
+      <text class="k">项目 ID projectId</text>
+      <input class="v" value="{{cfg.projectId}}" data-key="projectId" bindinput="onInput"
+             placeholder="控制台总览里的项目 ID" placeholder-class="ph" />
+    </view>
+
+    <view class="field">
+      <text class="k">设备 ID deviceId</text>
+      <input class="v" value="{{cfg.deviceId}}" data-key="deviceId" bindinput="onInput"
+             placeholder="设备详情页的 device_id" placeholder-class="ph" />
+    </view>
+
+    <view class="field">
+      <text class="k">IAM 用户名</text>
+      <input class="v" value="{{cfg.iamUser}}" data-key="iamUser" bindinput="onInput"
+             placeholder="我的凭证 → IAM 用户" placeholder-class="ph" />
+    </view>
+
+    <view class="field">
+      <text class="k">IAM 密码</text>
+      <input class="v" value="{{cfg.iamPassword}}" data-key="iamPassword" bindinput="onInput"
+             password placeholder="登录密码" placeholder-class="ph" />
+    </view>
+
+    <view class="field">
+      <text class="k">账号名 domain</text>
+      <input class="v" value="{{cfg.iamDomain}}" data-key="iamDomain" bindinput="onInput"
+             placeholder="账号名，不是 IAM 用户名" placeholder-class="ph" />
+    </view>
+
+    <view class="field">
+      <text class="k">IAM 域名（可留空）</text>
+      <input class="v" value="{{cfg.iamHost}}" data-key="iamHost" bindinput="onInput"
+             placeholder="留空自动用 iam.{region}.myhuaweicloud.com" placeholder-class="ph" />
+    </view>
+
+    <view class="field">
+      <text class="k">IoTDA 实例前缀</text>
+      <input class="v" value="{{cfg.iotdaInstance}}" data-key="iotdaInstance" bindinput="onInput"
+             placeholder="例如 911830d69a（设备接入地址的第一段）" placeholder-class="ph" />
+    </view>
+
+    <view class="field">
+      <text class="k">IoTDA 域名（可留空）</text>
+      <input class="v" value="{{cfg.iotdaHost}}" data-key="iotdaHost" bindinput="onInput"
+             placeholder="留空自动拼成 {实例}.iotda-app.{region}.myhuaweicloud.com"
+             placeholder-class="ph" />
+    </view>
+  </view>
+
+  <button class="save" bindtap="save">保存设置</button>
+
+  <view class="note center">
+    改完记得先「保存设置」，再回监控页
+  </view>
+
+</view>
