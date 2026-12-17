@@ -157,9 +157,3 @@ docs/img/       截图
 - 需要先拿 IAM token 才能查影子，token 过期会报 401，代码里会自动清空缓存重取
 - 设备端属性别名（service_id / property 名）要和华为云物模型一致，否则解析不到
 - 真机调试要求把 `iam.*.myhuaweicloud.com` 和 `*.iotda-app.*.myhuaweicloud.com` 加进小程序后台的 request 合法域名（开发者工具里勾「不校验合法域名」可以先跳过）
-
----
-
-## 许可
-
-本项目仅供学习与毕业设计使用。
